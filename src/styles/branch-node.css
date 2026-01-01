@@ -1,0 +1,23 @@
+/* Branch Node Specific Styles */
+.branch-controls {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    /* Just a line to hold the relative children */
+}
+
+.branch-slot {
+    position: relative;
+    width: 50%;
+    height: 1px;
+}
+
+/* Ensure buttons in slots stay centered to their respective half */
+.branch-slot .add-node-wrapper {
+    left: 50%;
+}

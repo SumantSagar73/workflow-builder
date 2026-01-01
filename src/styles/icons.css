@@ -1,0 +1,42 @@
+/* Icon Styles */
+.icon {
+    display: flex;
+    /* Centers the SVG inside the span */
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Specific colors for icons to match borders */
+.icon-start {
+    color: #3b82f6;
+}
+
+/* Blue */
+.icon-action {
+    color: #10b981;
+}
+
+/* Green */
+.icon-branch {
+    color: #f59e0b;
+}
+
+/* Amber */
+.icon-end {
+    color: #ef4444;
+}
+
+/* Red */
+
+/* Menu Icons */
+.menu-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Controls Icons */
+.icon-btn svg {
+    width: 14px;
+    height: 14px;
+}

@@ -1,0 +1,64 @@
+.toolbar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    transform: none;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+    border: 1px solid #e5e7eb;
+}
+
+.toolbar-group {
+    display: flex;
+    gap: 8px;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 20px;
+    background-color: #e5e7eb;
+}
+
+.toolbar-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.toolbar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.toolbar-btn.primary {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.toolbar-btn.primary:hover {
+    background-color: #2563eb;
+}
+
+.toolbar-btn svg {
+    font-size: 1rem;
+}

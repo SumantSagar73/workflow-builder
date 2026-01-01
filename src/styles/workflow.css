@@ -1,0 +1,254 @@
+/* General Layout */
+.workflow-tree {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    min-width: fit-content;
+}
+
+.node-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Node Card Styles */
+/* Node Card Styles - Excalidraw/Miro Feel */
+.node-card {
+    background: white;
+    /* "Hand-drawn" look using irregular border radius */
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    /* Hard shadow for sketchy feel */
+    box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.15);
+    padding: 12px 16px;
+    min-width: 160px;
+    text-align: center;
+    border: 2px solid #1f2937;
+    /* Thicker, darker border */
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    /* Interaction hint */
+    z-index: 2;
+    margin-bottom: 28px;
+    /* Space for absolute add button */
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Clean font */
+}
+
+.node-card:hover {
+    transform: translateY(-2px) rotate(-1deg);
+    /* Playful lift & tilt */
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.2);
+    border-color: #000;
+}
+
+/* Node Content */
+.node-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.node-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #1f2937;
+    margin-bottom: 4px;
+    width: 100%;
+}
+
+.icon {
+    font-size: 1.25rem;
+}
+
+/* Node Type Specifics */
+.node-type-start {
+    border-top: 4px solid #3b82f6;
+}
+
+.node-type-action {
+    border-top: 4px solid #10b981;
+}
+
+.node-type-branch {
+    border-top: 4px solid #f59e0b;
+}
+
+.node-type-end {
+    border-top: 4px solid #ef4444;
+}
+
+/* Children Container & Connections */
+.children-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.children-list {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    /* Remove gap so borders meet */
+    position: relative;
+    padding-top: 24px;
+}
+
+/* Vertical Line from Parent to Child List */
+.connector-line {
+    width: 2px;
+    height: 24px;
+    background-color: #94a3b8;
+    /* Darker line for contrast */
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.node-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -26px;
+    /* Connect to the padding-top of children-list */
+    left: 50%;
+    width: 2px;
+    height: 26px;
+    background-color: #94a3b8;
+    z-index: 0;
+}
+
+/* Hide the top connector for the very first node (Start) */
+.workflow-tree>.node-wrapper::before {
+    display: none;
+}
+
+/* NEW: Enhanced Connector & Label Logic */
+
+/* Child Wrapper to hold Label + Node */
+.child-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 20px;
+    /* Space for label */
+    padding-left: 30px;
+    /* Half of previous gap */
+    padding-right: 30px;
+    /* Half of previous gap */
+    box-sizing: border-box;
+}
+
+/* Connection Label on the line */
+.connection-label {
+    position: absolute;
+    top: -15px;
+    /* Position on the line above */
+    background: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
+    z-index: 5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.label-true {
+    color: #059669;
+    /* Green text */
+    border-color: #a7f3d0;
+}
+
+.label-false {
+    color: #dc2626;
+    /* Red text */
+    border-color: #fecaca;
+}
+
+.children-list {
+    padding-top: 20px;
+}
+
+/* Also ensure the vertical line connects to this horizontal bar */
+.child-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 2px solid #94a3b8;
+    height: 20px;
+    z-index: 0;
+}
+
+/* Horizontal Connector Logic */
+.child-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    height: 2px;
+    background: #94a3b8;
+    width: 100%;
+    left: 0;
+    display: none;
+}
+
+/* Show horizontal lines only if multiple children */
+.children-list:has(> .child-wrapper:nth-child(2))>.child-wrapper::after {
+    display: block;
+}
+
+/* First Child: Line from Center (50%) to Right Edge (100%) */
+.children-list:has(> .child-wrapper:nth-child(2))>.child-wrapper:first-child::after {
+    left: 50%;
+    width: 50%;
+}
+
+/* Last Child: Line from Left Edge (0%) to Center (50%) */
+.children-list:has(> .child-wrapper:nth-child(2))>.child-wrapper:last-child::after {
+    left: 0;
+    width: 50%;
+}
+
+/* Middle children (if any) get full width line (default) */
+
+/* Special Case: Single Child solid vertical line */
+.children-list:not(:has(> .child-wrapper:nth-child(2)))>.child-wrapper::before {
+    height: 44px;
+    /* Reach all the way up to parent connector */
+    top: -24px;
+}
+
+.children-list:not(:has(> .child-wrapper:nth-child(2)))>.child-wrapper::after {
+    display: none;
+}
+
+/* Animation for new nodes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.node-wrapper {
+    animation: fadeIn 0.4s ease-out forwards;
+}

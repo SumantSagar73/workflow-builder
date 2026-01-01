@@ -1,0 +1,37 @@
+/* Global App Container */
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    /* Horizontally center */
+    align-items: flex-start;
+    /* Start from top, but allow scroll */
+    overflow: auto;
+    /* Scrollbars when needed */
+    background-color: #ffffff;
+    /* White background */
+    background-image: radial-gradient(#e5e7eb 2px, transparent 2px);
+    /* Dotted pattern */
+    background-size: 24px 24px;
+    /* Grid size */
+    padding-top: 60px;
+    /* Push content down a bit from top */
+}
+
+/* Ensure Canvas Area centers itself */
+#canvas-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    height: fit-content;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #374151;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: 700;
+}
